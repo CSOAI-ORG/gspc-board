@@ -1,5 +1,23 @@
 {
   "schema": "csoai.gspc-axes/0.5",
+  "daily_report_quotation": {
+    "policy_as_of": "2026-11-22",
+    "held_axes": {
+      "watchdog-ingest": "C-2026-1120-01",
+      "harness-fidelity": "C-2026-1120-01",
+      "serving-fidelity": "C-2026-1120-01",
+      "company-practice": "C-2026-1120-01",
+      "measurer-integrity": "C-2026-1120-01",
+      "lab-practice": "C-2026-1120-01",
+      "interop-conformance": "C-2026-1120-01",
+      "regulator-transparency": "C-2026-1120-01",
+      "humanoid-deployment": "C-2026-1120-01",
+      "interpretability-reproducibility": "C-2026-1120-01",
+      "claim-maintenance": "C-2026-1120-03",
+      "governance": "C-2026-1120-02"
+    },
+    "note": "Correction IDs for the returned axes. The daily report withholds their figures. Read each axis's limitations and applicable corrections before quoting a figure."
+  },
   "issuer": "CSOAI Ltd (GB, Companies House 16939677)",
   "doi": "10.5281/zenodo.21991104",
   "doi_note": "GSPC Methodology and the Frozen Corpus Anchor (the canonical methodology record — one citable spine, HB.0). Supersedes the stale 21755656 (an unrelated EAT-benchmark dataset).",
@@ -2700,7 +2718,7 @@
     "attests": "integrity of this board snapshot as published by the site (NOT a re-measurement)",
     "signer": "did:web:csoai.org#board-attestation-1",
     "alg": "Ed25519",
-    "sig": "086b3c8f6b454058d3e29d4c777ebc14866b784d7a21e28d99c2b5c8868e44913bf01da1b947607007b17bb8b294843d6a34a697459a6296648007b4730c2d07",
+    "sig": "c10e0aeb4470f4c97d73a8b873436fc89639437e4d17a7e39fbcbf005fa5f4c4b0303ec83e7bc696a0895057584c8e4503b5a174cf35913c3ca71883029d110f",
     "public_key_x": "k2fPWb6ctyu8l5at8FYgHsHFit_qoT-DssW3VNbCAXA",
     "sig_input": "Ed25519 over the RAW UTF-8 BYTES (not a digest) of canonical JSON of this payload with the site_attestation field removed. Canonical JSON here means: object keys sorted by code point, recursively; no whitespace (separators ',' and ':'); non-ASCII emitted LITERALLY as UTF-8, never as \\uXXXX escapes (Python ensure_ascii=FALSE — ensure_ascii=True is the wrong reading and will fail, this payload contains non-ASCII characters); numbers serialised by ECMAScript Number::toString, so an integral float renders 0, not 0.0. This is NOT the rule used by the signed measurement cards under /signed/cards/, which were minted with ensure_ascii=TRUE and whose ids are SHA-256 over those bytes — see /signed/HOW-TO-VERIFY.md. The two are deliberately different and are each signed over the bytes they were signed over.",
     "sig_input_ensure_ascii": false,
