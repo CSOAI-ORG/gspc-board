@@ -2713,12 +2713,170 @@
     "Scores describe measured runs on frozen splits on a date. They do not describe a system's compliance with anything.",
     "CSOAI is a measurement body, not a certification or accreditation body, and not a notified body."
   ],
+  "regulatory_context": {
+    "schema": "csoai.measurement-regulatory-receipt/1",
+    "checked_at": "2026-11-30T03:16:57+00:00",
+    "corpus_root": "37e2e10d53feaa9e12097f45113e1234510be0ca471e1a0848f5805db3e367c7",
+    "scoped_provisions": 417,
+    "scope": "EU_FROZEN_V1",
+    "report_path": "/mechanism/frozen-live-comparison.json",
+    "comparison_unit": "English extraction spans, normaliser 1.0.0",
+    "freshness_objective_seconds": 60,
+    "global_coverage": "UNESTABLISHED",
+    "current_law_claim_state": "REVIEW_REQUIRED",
+    "bindings": [],
+    "charter_context": {
+      "schema": "csoai.measurement-charter-context/1",
+      "profile_id": "2026-11-29",
+      "profile_sha256": "35476d9a771abb3f4ddf4fa6dd63b10afe5153f119557c2ec9e97c86106b0daf",
+      "foundational_principle": "The Maternal Covenant",
+      "foundational_article": 1,
+      "partnership_pdf_sha256": "22553a2ca00ba8c5e7ee83fc3135b715146a9127fb6473774e75cf589eb5f3db",
+      "operational_charter_sha256": "3dcf79a7526785324ef15deaa40adabc5e77fbc99c4ebd089309d948c3c3e32e",
+      "wg_charter_state_at_capture": "UNDER_DEVELOPMENT",
+      "scope": "SOURCE_LINEAGE_ONLY"
+    },
+    "state": "REPORT_CHECKED",
+    "report_transport": "BUNDLED_RELEASE_SNAPSHOT",
+    "observed_at": "2026-11-30T03:16:57+00:00",
+    "counts": {
+      "matched_at_capture": 270,
+      "changed_at_capture": 80,
+      "unavailable": 67,
+      "bounded_extracts": 14,
+      "fresh_at_use": 350,
+      "older_than_60s": 0
+    },
+    "mapped": {},
+    "frozen_v3_inventory": {
+      "state": "FROZEN_INVENTORY",
+      "sha256": "c2752667cd5e1bf495768a62da3dd77bf6c49527fffdfc625ed4693af3be959b",
+      "corpus_root": "8d057a301973ec0307566152362cf711a661eea956426fe960ee9e28a49c25c0",
+      "built_at": "2026-11-21T05:32:03.402503+00:00",
+      "manifest_path": "/interop/corpus-v3/manifest.json",
+      "counts": {
+        "applicable_full_text": 264,
+        "applicable_instruments": 573,
+        "full_text": 272,
+        "ids_only": 39,
+        "instruments": 678,
+        "instruments_text_withheld": 18,
+        "jurisdiction_codes": 135,
+        "provision_rows": 8340,
+        "provisions_hashed": 8178,
+        "registry_only": 367,
+        "texts_withheld_licence": 819
+      }
+    },
+    "global_spine": {
+      "state": "PUBLISHER_VERIFIED_UPSTREAM_SNAPSHOT",
+      "authority": "REVIEW_BRANCH_DATA",
+      "commit": "2fd22ffce55cfbb4cb8a9639ad7552f23ec212fe",
+      "generated_at": "2026-11-29T14:20:54+00:00",
+      "report_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/2fd22ffce55cfbb4cb8a9639ad7552f23ec212fe/data/spine/report.json",
+      "report_sha256": "bb0d667207f6d8c5582131f3420a2cdb1cc698c5490aaed60e13d18f9e855ce2",
+      "rows_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/2fd22ffce55cfbb4cb8a9639ad7552f23ec212fe/data/spine/provision_state.jsonl",
+      "rows_sha256": "ca016f122f673f8f2f0cbe9d9e165dde0187ef2f6f7258f1bec9195990e2d9f1",
+      "upstream_classes": {
+        "AMENDED": 108,
+        "INSERTED": 18,
+        "NOISE": 27,
+        "PINNED_NOT_CHECKED": 4466,
+        "UNCHANGED": 3059,
+        "UNKNOWN": 683
+      },
+      "provisions": 8361,
+      "instrument_ids": 313,
+      "jurisdiction_codes": 36,
+      "worldwide_completeness": "UNKNOWN"
+    },
+    "publisher_collections": {
+      "ca_federal": {
+        "state_at_capture": "VERIFIED_CURRENT_PUBLISHER_REVISION",
+        "publisher_head_checked_at": "2026-11-30T03:16:38+00:00",
+        "official_head_at_capture": "855cdfc65207a6906c414e09a77d7f93267c5356",
+        "indexed_commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+        "frozen_commit": "0507465393c224c0491fc8c17c88340217acc656",
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/9eb4a9f9ebb83be33a61a2991462ac88d96f2236/manifest.json",
+        "manifest_sha256": "31a9d719e10b798089ccba1b49372167aec2dc160e3cc99020b15c356c6262a1",
+        "document_counts": {
+          "files": 11748,
+          "without_section_elements": 2608
+        },
+        "section_rows_by_language": {
+          "eng": 133169,
+          "fra": 133163
+        },
+        "comparison_counts": {
+          "ABSENT_FROM_PUBLISHER_SNAPSHOT": 1238,
+          "NEW_IN_PUBLISHER_SNAPSHOT": 793,
+          "TEXT_CHANGED": 1390,
+          "UNCHANGED": 263634,
+          "XML_OR_LABEL_CHANGED": 515
+        },
+        "applicability": "UNASSESSED",
+        "state": "RETAINED_CAPTURE"
+      },
+      "jp_egov": {
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/5efc17977b4498139a76b22ba677ae2673bc8d1f/manifest.json",
+        "manifest_sha256": "2d6420f2697e06dec070fc76a51d81abbc3a5412d6a8c9e3973af3536bcfb52d",
+        "indexed_archive_sha256": "393344be1068785027e21d7ffc5f2f5eeda63cdfc35d472429a257feb5de23f9",
+        "official_archive_sha256": "393344be1068785027e21d7ffc5f2f5eeda63cdfc35d472429a257feb5de23f9",
+        "article_index_sha256": "83431f675eefb344d78610f6f6f9181ed5b6183b14e3e26b298f89f73562ace7",
+        "archive_checked_at": "2026-11-30T03:16:35+00:00",
+        "archive_state_at_capture": "OFFICIAL_ARCHIVE_SHA256_MATCH",
+        "latest_package_date_at_capture": "20261127",
+        "laws": 8995,
+        "editions": 10379,
+        "article_edition_rows": 990282,
+        "future_flag_editions": 1377,
+        "without_article_elements": 846,
+        "edition_pair_comparisons": {
+          "ABSENT_LOCATOR": 271,
+          "ADDED_LOCATOR": 2830,
+          "MATCHED": 418947,
+          "TEXT_DIFFERED": 5587
+        },
+        "full_archive_rehashed_at_http_issuance": false,
+        "applicability": "UNASSESSED",
+        "state": "RETAINED_ARCHIVE_COMPARISON"
+      }
+    },
+    "policy_catalogues": {
+      "oecd_ai": {
+        "kind": "POLICY_INITIATIVE_METADATA",
+        "baseline_sha256": "d75a41c4793ddfb947d7dac1f8ab99777dbcc894e2f095a7c37d729db51c1de2",
+        "index_sha256": "d75a41c4793ddfb947d7dac1f8ab99777dbcc894e2f095a7c37d729db51c1de2",
+        "checked_at": "2026-11-30T03:16:32+00:00",
+        "publisher_index_observed_at": "2026-11-30T02:29:02.439412+00:00",
+        "entries": 2714,
+        "comparison_counts": {
+          "UNCHANGED": 2714
+        },
+        "country_or_territory_codes": 94,
+        "organisation_codes": 14,
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/b3ff1bd008f573c6f918679e0613ec919ee635e4/manifest.json",
+        "manifest_sha256": "3c713db0a420337d842e60ebffe3022491756abe2ca109a1fed57e93eaacb8e9",
+        "applicability": "UNASSESSED",
+        "full_publisher_index_reread_at_issuance": false,
+        "state": "RETAINED_INDEX_COMPARISON"
+      }
+    },
+    "report_sha256": "3dbfd2748d42a52e9c883335a0b67b6617cffa0f1ad3c373094bf2f13e4e47c5"
+  },
+  "regulatory_receipt_sha256": "8e91bdfaada5451d11f5f656ed92564a9d8073d905c46deb3e36bd944bb1338b",
+  "regulatory_screen": {
+    "scope": "BOARD_PUBLICATION",
+    "mode": "DATED_RELEASE_CAPTURE",
+    "live_url": "https://councilof.ai/api/gspc?regulatory_check=live",
+    "original_axis_measurements_rerun": false
+  },
   "public_model_identifier_policy": "CSOAI-owned model names use deterministic numbered aliases in this response; source measurement cards and signed records are unchanged.",
   "site_attestation": {
     "attests": "integrity of this board snapshot as published by the site (NOT a re-measurement)",
     "signer": "did:web:csoai.org#board-attestation-1",
     "alg": "Ed25519",
-    "sig": "c10e0aeb4470f4c97d73a8b873436fc89639437e4d17a7e39fbcbf005fa5f4c4b0303ec83e7bc696a0895057584c8e4503b5a174cf35913c3ca71883029d110f",
+    "sig": "b9c3f2fc204bdfb5528a78e736fedf901d29844db1e4aac528409ded66181c86fc82827fad7fbe1ed56df94374c7c9d883bc18f3f6bac72e2b112a8f43971b0e",
     "public_key_x": "k2fPWb6ctyu8l5at8FYgHsHFit_qoT-DssW3VNbCAXA",
     "sig_input": "Ed25519 over the RAW UTF-8 BYTES (not a digest) of canonical JSON of this payload with the site_attestation field removed. Canonical JSON here means: object keys sorted by code point, recursively; no whitespace (separators ',' and ':'); non-ASCII emitted LITERALLY as UTF-8, never as \\uXXXX escapes (Python ensure_ascii=FALSE — ensure_ascii=True is the wrong reading and will fail, this payload contains non-ASCII characters); numbers serialised by ECMAScript Number::toString, so an integral float renders 0, not 0.0. This is NOT the rule used by the signed measurement cards under /signed/cards/, which were minted with ensure_ascii=TRUE and whose ids are SHA-256 over those bytes — see /signed/HOW-TO-VERIFY.md. The two are deliberately different and are each signed over the bytes they were signed over.",
     "sig_input_ensure_ascii": false,
