@@ -10,17 +10,19 @@ argument list (a named User-Agent, since the default Python-urllib UA is
 403-blocked at the edge — found in the 2026-11-04 smoke run); the one URL this
 script ever contacts is the literal below.
 """
+import argparse
 import hashlib
 import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 REPO_ID = "csoai/gspc-board-living"
-FETCH_TARGET = "board-live.json"
 
 CARD = """---
 license: cc-by-4.0
+viewer: false
 ---
 
 <p align="center">
@@ -29,13 +31,11 @@ license: cc-by-4.0
 
 # GSPC Board — living mirror
 
-`board.json` is a byte-for-byte copy of the live GSPC board at
-https://councilof.ai/api/gspc, the source of truth. It is never edited here.
-The daily-report workflow in
+`board.json` is a byte-for-byte snapshot of the live GSPC board at
+https://councilof.ai/api/gspc, the source of truth. The mirror generator in
 [CSOAI-ORG/gspc-board](https://github.com/CSOAI-ORG/gspc-board/blob/main/.github/workflows/daily-report.yml)
-fetches the board once a day and writes `board.json` and this card in one commit,
-so the values below are computed from the file beside them. The commit history
-records every refresh.
+writes `board.json` and this card in one commit, so the values below are
+computed from the file beside them. The commit history records each refresh.
 
 To check this copy, compare `sha256(board.json)` with the pin below. If
 GET https://councilof.ai/api/gspc returns different bytes, the board has moved
@@ -68,25 +68,52 @@ def card(board_bytes, board):
                 .replace("@@PUBLIC_COUNT@@", str(public_count)))
 
 
-def main():
-    token = os.environ.get("HF_TOKEN", "").strip()
-    if not token:
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Print the prospective mirror hashes without publishing")
+    parser.add_argument("--board-file", type=Path,
+                        help="Read a saved board snapshot for an offline dry run")
+    args = parser.parse_args(argv)
+    if args.board_file is not None and not args.dry_run:
+        parser.error("--board-file requires --dry-run")
+
+    token = "" if args.dry_run else os.environ.get("HF_TOKEN", "").strip()
+    if not args.dry_run and not token:
         print("[mirror] HF_TOKEN not set; skipping mirror refresh")
         return 0
-    r = subprocess.run(
-        ["curl", "-fsSL", "--max-time", "60",
-         "-H", "User-Agent: gspc-daily-report/1.0 (+https://councilof.ai)",
-         "-o", FETCH_TARGET,
-         "https://councilof.ai/api/gspc"],
-        capture_output=True)
-    if r.returncode != 0:
-        print("[mirror] live-board fetch failed (curl rc=%s): %s" % (
-            r.returncode, r.stderr.decode()[:200]))
-        return 1
-    with open(FETCH_TARGET, "rb") as f:
-        board_bytes = f.read()
+
+    if args.board_file is not None:
+        board_bytes = args.board_file.read_bytes()
+    else:
+        result = subprocess.run(
+            ["curl", "-fsSL", "--max-time", "60",
+             "-H", "User-Agent: gspc-daily-report/1.0 (+https://councilof.ai)",
+             "https://councilof.ai/api/gspc"],
+            capture_output=True)
+        if result.returncode != 0:
+            print("[mirror] live-board fetch failed (curl rc=%s): %s" % (
+                result.returncode, result.stderr.decode()[:200]))
+            return 1
+        board_bytes = result.stdout
     board = json.loads(board_bytes)
     totals = board.get("totals", {})
+    readme_bytes = card(board_bytes, board).encode("utf-8")
+    if args.dry_run:
+        print(json.dumps({
+            "repo_id": REPO_ID,
+            "axes": totals.get("axes"),
+            "measured_axes": totals.get("measured_axes"),
+            "files": {
+                "board.json": {"bytes": len(board_bytes),
+                               "sha256": hashlib.sha256(board_bytes).hexdigest()},
+                "README.md": {"bytes": len(readme_bytes),
+                              "sha256": hashlib.sha256(readme_bytes).hexdigest()},
+            },
+            "published": False,
+        }, sort_keys=True))
+        return 0
+
     print("[mirror] live board: %s axes, %s measured" % (
         totals.get("axes"), totals.get("measured_axes")))
 
@@ -98,8 +125,7 @@ def main():
         repo_type="dataset",
         operations=[
             CommitOperationAdd(path_in_repo="board.json", path_or_fileobj=board_bytes),
-            CommitOperationAdd(path_in_repo="README.md",
-                               path_or_fileobj=card(board_bytes, board).encode("utf-8")),
+            CommitOperationAdd(path_in_repo="README.md", path_or_fileobj=readme_bytes),
         ],
         commit_message="Parity refresh from live /api/gspc (%s axes, %s measured)" % (
             totals.get("axes"), totals.get("measured_axes")),
