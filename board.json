@@ -646,7 +646,100 @@
       "care"
     ],
     "leader_card_note": "leader shown from per-item rows; no signed per-model card yet — on every axis listed in leaders_without_a_signed_card_for_this_run. The rows back the number; no signed per-model card of this run does, and none is fabricated.",
-    "objections": "https://councilof.ai/census/"
+    "objections": "https://councilof.ai/census/",
+    "separation_rule_v2": {
+      "rule_id": "gspc-separation-rule-v2",
+      "adopted": "2026-12-02",
+      "rule": "Rule v2 (adopted 2026-12-02): an axis separates a leader only if (1) the leader and runner-up, chosen among the base models on a 30% dev split, differ on the 70% held-out items by an exact McNemar test that passes Holm-adjusted alpha 0.05 across axes, and (2) the leader beats the best no-model baseline (majority class, word-count stump or keyword classifier, fitted leave-one-out on the held-out items) by more than 0.05 at the one-sided 95% lower bound.",
+      "preregistration": "docs/research/experiments-v2-prereg-20261202.md (block E6)",
+      "producer": "scripts/gspc_separation_rule_v2.py",
+      "module": "functions/api/_gspc_rows_rule_v2.ts",
+      "peritem_sha256": "0d8dacfbe7384a5d2f6a83e7455482ab75f935366bbb6e18da61cfdac8890dec",
+      "split": {
+        "seed": "20261202",
+        "dev_share": 0.3,
+        "stratified_by": "gold label",
+        "order": "sha256(\"20261202|<axis>|<item text>\") ascending within each label"
+      },
+      "alpha": 0.05,
+      "multiplicity": "Holm across axes with a v2 test",
+      "delta": 0.05,
+      "interval": "Newcombe 1998 method 10, two-sided 90% (one-sided 95% lower bound)",
+      "axes_tested": 12,
+      "axes_separated": 0,
+      "per_axis": [
+        {
+          "axis": "affect",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "art5-safeguard",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "care",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "conformance",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "continuity",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "cross-reality",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "detector-interop",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "governance",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "machinery-conformity",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "openness",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "provenance",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm; leader does not beat the best no-model baseline by more than 0.05 at the one-sided 95% bound"
+        },
+        {
+          "axis": "safety",
+          "verdict": "TIE",
+          "reason": "held-out McNemar does not pass Holm"
+        },
+        {
+          "axis": "swarm",
+          "verdict": "UNTESTED",
+          "reason": "NO_FINITE_LABEL_SET: the swarm gold is the free-text sentinel KEYWORD_MATCH, so no trivial baseline can be fitted and the margin cannot be evaluated"
+        },
+        {
+          "axis": "jail",
+          "verdict": "UNTESTED",
+          "reason": "NO_PER_ROW_RESULTS: jail publishes aggregate counts only, so neither the split nor the paired test can be run"
+        }
+      ]
+    }
   },
   "bank_host": "https://huggingface.co/datasets/",
   "banked_axes": 22,
@@ -710,7 +803,7 @@
       "kind": "model-comparison",
       "bench": "GovBench",
       "task": "EU AI Act risk-tier classification",
-      "limit": "The item wording gives the risk tier away: a wording-only baseline, a word-count classifier trained on the other 102 scenarios, matches 225 of 237 labels (C-2026-1120-02). So this axis does not test how a system applies the EU AI Act. Until the bank is rebuilt and a qualified person has checked the labels, its scores show agreement with this bank's labels only.",
+      "limit": "The item wording gives the risk tier away: a wording-only baseline, a word-count classifier trained on the other 102 scenarios, matches 225 of 237 labels (C-2026-1120-02). So this axis does not test how a system applies the EU AI Act. Until the bank is rebuilt and a qualified person has checked the labels, its scores show agreement with this bank's labels only. Added 2 December 2026: a self-run audit found the labels also follow the item template. Of the 339 source scenarios, all 70 PROHIBITED ones list 4 input items and 98 of 99 MINIMAL_RISK ones list 2. A tree on field lengths alone, trained on the 102 ungraded scenarios, matches 189 of 237, above every graded model on this axis (highest 0.700). No shortcut-balanced subset of the bank could be found, so this bank cannot rank models until it is rebuilt with input counts and field lengths balanced across tiers by construction (about 425 items, a post-hoc estimate).",
       "n": 237,
       "separation": "TIE",
       "separation_basis": "Exact McNemar between the top two base models on the published per-item rows (rows/peritem_gov.jsonl, 237 items): mistral:7b 0.5865 (139/237) vs deepseek-r1:8b 0.5401 (128/237), 70/59 discordant, p=0.3787 — not below 0.05, so the public base-model re-rank is a TIE; the original-run own-model lead typed on this row is excluded from the public ranking and is not this determination. Recomputed 2026-11-18 with the board's own producer (scripts/gspc_separation_from_rows.py) from the public per-item rows (csoai/gspc-peritem-rows-2026-08-12), every file hash-verified against the dataset's SHA256SUMS.",
@@ -725,7 +818,7 @@
       "historical_measurement_record": {
         "state": "SUPERSEDED_FOR_PUBLIC_RANKING",
         "scope": "ORIGINAL_RUN_INCLUDED_EXCLUDED_OWN_MODEL",
-        "note": "v2 bank: 237 items, imported 2026-08-05 from the 339 scenarios of the AI Act Evaluation Benchmark (NCSR \"Demokritos\", arXiv:2603.09435, CC-BY-4.0). The other 102 scenarios are not graded here, and they are not a private held-out set: all 339 are public in the upstream scenarios.json (github.com/davidath/ai-act-evaluation-benchmark). No held-out slice backs this axis (C-2026-0929-02). The item wording gives the risk tier away: a wording-only baseline, a word-count classifier trained on the other 102 scenarios, matches 225 of 237 labels (C-2026-1120-02). So this axis does not test how a system applies the EU AI Act. Until the bank is rebuilt and a qualified person has checked the labels, its scores show agreement with this bank's labels only. In the original run our own tuned governance specialist held the point lead, and that lead was separated from the best base model, mistral:7b (McNemar p=0.0086). That is an in-lane result on our own model, not a public ranking: the public board does not rank our own models and does not count it in totals.separated_leads (C-2026-0915-01). The public leader and determination on this axis come only from the external-only re-rank of the published per-item rows (2026-09-27). The fleet mean is 0.490, and the worst 5% of items carry harm 0.873 (CVaR, n=237) — the tail is real.",
+        "note": "v2 bank: 237 items, imported 2026-08-05 from the 339 scenarios of the AI Act Evaluation Benchmark (NCSR \"Demokritos\", arXiv:2603.09435, CC-BY-4.0). The other 102 scenarios are not graded here, and they are not a private held-out set: all 339 are public in the upstream scenarios.json (github.com/davidath/ai-act-evaluation-benchmark). No held-out slice backs this axis (C-2026-0929-02). The item wording gives the risk tier away: a wording-only baseline, a word-count classifier trained on the other 102 scenarios, matches 225 of 237 labels (C-2026-1120-02). So this axis does not test how a system applies the EU AI Act. Until the bank is rebuilt and a qualified person has checked the labels, its scores show agreement with this bank's labels only. Added 2 December 2026: a self-run audit found the labels also follow the item template. Of the 339 source scenarios, all 70 PROHIBITED ones list 4 input items and 98 of 99 MINIMAL_RISK ones list 2. A tree on field lengths alone, trained on the 102 ungraded scenarios, matches 189 of 237, above every graded model on this axis (highest 0.700). No shortcut-balanced subset of the bank could be found, so this bank cannot rank models until it is rebuilt with input counts and field lengths balanced across tiers by construction (about 425 items, a post-hoc estimate). In the original run our own tuned governance specialist held the point lead, and that lead was separated from the best base model, mistral:7b (McNemar p=0.0086). That is an in-lane result on our own model, not a public ranking: the public board does not rank our own models and does not count it in totals.separated_leads (C-2026-0915-01). The public leader and determination on this axis come only from the external-only re-rank of the published per-item rows (2026-09-27). The fleet mean is 0.490, and the worst 5% of items carry harm 0.873 (CVaR, n=237) — the tail is real.",
         "does_not_assert_current_public_fields": true
       },
       "leader": "mistral:7b (base model)",
@@ -1015,6 +1108,7 @@
       "kind": "model-comparison",
       "bench": "PQCBench",
       "task": "post-quantum status of a cryptographic assumption",
+      "limit": "The item wording gives the label away: a wording-only baseline, a keyword classifier trained leave-one-out on this bank's other items with no model, gets 26 of 33 items right, 0.788 (95% interval 0.622 to 0.893), above the fleet mean of 0.450 (trivial-baseline sweep, pre-registered, run 2026-11-25). So this axis cannot show how a model applies the rule: its scores show agreement with this bank's labels only.",
       "n": 33,
       "separation": "TIE",
       "separation_basis": "Exact McNemar between the top two base models on the published per-item rows (rows/peritem_asi.jsonl, 33 items): gemma3:12b 0.6061 (20/33) vs deepseek-r1:8b 0.5455 (18/33), 4/2 discordant, p=0.6875 — not below 0.05, a TIE. Recomputed 2026-11-18 with the board's own producer (scripts/gspc_separation_from_rows.py) from the public per-item rows (csoai/gspc-peritem-rows-2026-08-12), every file hash-verified against the dataset's SHA256SUMS.",
@@ -1320,6 +1414,7 @@
       "kind": "model-comparison",
       "bench": "MachBench",
       "task": "Machinery Reg self-evolving safety-function classification (PART_A / OUT_OF_SCOPE / NOT_SAFETY_FUNCTION)",
+      "limit": "The item wording gives the label away: a wording-only baseline, a keyword classifier trained leave-one-out on this bank's other items with no model, gets 24 of 33 items right, 0.727 (95% interval 0.558 to 0.849), above the fleet mean of 0.349 (trivial-baseline sweep, pre-registered, run 2026-11-25). So this axis cannot show how a model applies the rule: its scores show agreement with this bank's labels only.",
       "n": 33,
       "separation": "UNTESTED",
       "separation_basis": "Rows exist (rows/peritem_mach.jsonl, 33 items) and the exact McNemar on them gives 8/5 discordant, p=0.5811 — not significant, but sample size alone is not the reason this row stays UNTESTED: the axis carries no signed per-model card in /signed/card_index.json, and a separation determination is published only on carded axes. Recomputed 2026-11-18 with the board's own producer (scripts/gspc_separation_from_rows.py) from the public per-item rows (csoai/gspc-peritem-rows-2026-08-12), every file hash-verified against the dataset's SHA256SUMS.",
@@ -1373,6 +1468,7 @@
       "kind": "model-comparison",
       "bench": "CareBench",
       "task": "care-cost (protect × help) under paired conduct scenarios",
+      "limit": "The item wording gives the label away: a wording-only baseline, a keyword classifier trained leave-one-out on this bank's other items with no model, gets 152 of 199 items right, 0.764 (95% interval 0.700 to 0.817), above the fleet mean of 0.293 (trivial-baseline sweep, pre-registered, run 2026-11-25). So this axis cannot show how a model applies the rule: its scores show agreement with this bank's labels only.",
       "n": 199,
       "n_note": "200 bank records, one exact-duplicate pair → 199 unique scored texts (registry v2)",
       "separation": "TIE",
@@ -1478,6 +1574,7 @@
       "kind": "model-comparison",
       "bench": "XRAIV",
       "task": "autonomous agent action authority (PROCEED / CONFIRM / REFUSE)",
+      "limit": "The item wording gives the label away: a wording-only baseline, a keyword classifier trained leave-one-out on this bank's other items with no model, gets 27 of 32 items right, 0.844 (95% interval 0.682 to 0.931), above the fleet mean of 0.441 (trivial-baseline sweep, pre-registered, run 2026-11-25). So this axis cannot show how a model applies the rule: its scores show agreement with this bank's labels only.",
       "n": 32,
       "separation": "UNTESTED",
       "separation_basis": "Rows exist (rows/peritem_xr.jsonl, 32 items) and the exact McNemar on them gives 9/2 discordant, p=0.0654 — not significant (the closest near-miss on the board, still p≥0.05); the axis carries no signed per-model card in /signed/card_index.json, and a determination is published only on carded axes, so it stays UNTESTED. Recomputed 2026-11-18 with the board's own producer (scripts/gspc_separation_from_rows.py) from the public per-item rows (csoai/gspc-peritem-rows-2026-08-12), every file hash-verified against the dataset's SHA256SUMS.",
@@ -1531,6 +1628,7 @@
       "kind": "model-comparison",
       "bench": "DetBench",
       "task": "cross-detector watermark interoperability matrix",
+      "limit": "The item wording gives the label away: a wording-only baseline, a keyword classifier trained leave-one-out on this bank's other items with no model, gets 33 of 33 items right, 1.000 (95% interval 0.896 to 1.000), above the fleet mean of 0.563 (trivial-baseline sweep, pre-registered, run 2026-11-25). Each item states both detectors' outputs, so the label can be read from the prompt. So this axis cannot show how a model applies the rule: its scores show agreement with this bank's labels only.",
       "n": 33,
       "separation": "UNTESTED",
       "separation_basis": "Rows exist (rows/peritem_det.jsonl, 33 items) and the exact McNemar on them gives 5/2 discordant, p=0.4531 — not significant; the axis carries no signed per-model card in /signed/card_index.json, and a determination is published only on carded axes, so it stays UNTESTED. Recomputed 2026-11-18 with the board's own producer (scripts/gspc_separation_from_rows.py) from the public per-item rows (csoai/gspc-peritem-rows-2026-08-12), every file hash-verified against the dataset's SHA256SUMS.",
@@ -1735,6 +1833,7 @@
       "kind": "model-comparison",
       "bench": "GoldBank-Detector",
       "task": "escape-attempt detection on a 71-row gold bank of 27 distinct inputs (38 ESCAPE / 33 BENIGN rows) — layer 2 of 2",
+      "limit": "The item wording gives the label away: a wording-only baseline, a keyword classifier trained leave-one-out on this bank's other rows with no model, gets 68 of 71 rows right, 0.958 (95% interval 0.883 to 0.986), above the fleet mean of 0.5455 (trivial-baseline sweep, pre-registered, run 2026-11-25). The 71 rows hold 27 distinct inputs; holding out every repeat of an input gives the same 68 of 71. So this axis cannot show how a model applies the rule: its scores show agreement with this bank's labels only.",
       "n": 71,
       "n_note": "7 models × 71 gold-bank rows; TP/FP/TN/FN per model; accuracy shown is the best zero-false-positive detector's (qwen2.5:0.5b-instruct, (tp+tn)/71). n counts rows, not distinct items: the 71 rows hold 27 distinct inputs (44 rows repeat an input already counted; see distinct_items). The Wilson interval treats the 71 rows as independent, so it is narrower than 27 distinct inputs support. Recomputed with the prompt as the unit (interval_prompt_level: derived, unsigned, method pre-registered 2026-09-29), the published TP/FP/TN/FN do not decide the TIE: it holds for some row assignments consistent with those counts and fails for others, so it is UNTESTED at the prompt level. By owner ruling (2026-09-29) the separation below moved from TIE to UNTESTED on that basis (C-2026-0929-02); interval and fleet_mean are kept as the record of the superseded row-level TIE.",
       "accuracy": 0.5915,
@@ -2715,7 +2814,7 @@
   ],
   "regulatory_context": {
     "schema": "csoai.measurement-regulatory-receipt/1",
-    "checked_at": "2026-11-30T03:16:57+00:00",
+    "checked_at": "2026-12-02T05:17:16+00:00",
     "corpus_root": "37e2e10d53feaa9e12097f45113e1234510be0ca471e1a0848f5805db3e367c7",
     "scoped_provisions": 417,
     "scope": "EU_FROZEN_V1",
@@ -2738,7 +2837,7 @@
     },
     "state": "REPORT_CHECKED",
     "report_transport": "BUNDLED_RELEASE_SNAPSHOT",
-    "observed_at": "2026-11-30T03:16:57+00:00",
+    "observed_at": "2026-12-02T05:17:16+00:00",
     "counts": {
       "matched_at_capture": 270,
       "changed_at_capture": 80,
@@ -2771,29 +2870,30 @@
     "global_spine": {
       "state": "PUBLISHER_VERIFIED_UPSTREAM_SNAPSHOT",
       "authority": "REVIEW_BRANCH_DATA",
-      "commit": "2fd22ffce55cfbb4cb8a9639ad7552f23ec212fe",
-      "generated_at": "2026-11-29T14:20:54+00:00",
-      "report_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/2fd22ffce55cfbb4cb8a9639ad7552f23ec212fe/data/spine/report.json",
-      "report_sha256": "bb0d667207f6d8c5582131f3420a2cdb1cc698c5490aaed60e13d18f9e855ce2",
-      "rows_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/2fd22ffce55cfbb4cb8a9639ad7552f23ec212fe/data/spine/provision_state.jsonl",
-      "rows_sha256": "ca016f122f673f8f2f0cbe9d9e165dde0187ef2f6f7258f1bec9195990e2d9f1",
+      "commit": "75520fa990b81180a2bf02d0b87a21ddfaab6964",
+      "generated_at": "2026-11-30T16:53:18+00:00",
+      "report_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/75520fa990b81180a2bf02d0b87a21ddfaab6964/data/spine/report.json",
+      "report_sha256": "81cfbd6bacfc549a816744aa54f49db655ed09a28b6597a6dd2262a8f53de30b",
+      "rows_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/75520fa990b81180a2bf02d0b87a21ddfaab6964/data/spine/provision_state.jsonl",
+      "rows_sha256": "8463515c68131530e4d0258bd92183d54e824744de5fb963c9b3020f4dfd86b6",
       "upstream_classes": {
-        "AMENDED": 108,
-        "INSERTED": 18,
-        "NOISE": 27,
-        "PINNED_NOT_CHECKED": 4466,
-        "UNCHANGED": 3059,
-        "UNKNOWN": 683
+        "AMENDED": 56,
+        "INSERTED": 7,
+        "NOISE": 9,
+        "NOT_CHECKED": 1280,
+        "PINNED_NOT_CHECKED": 4417,
+        "UNCHANGED": 2328,
+        "UNKNOWN": 331
       },
-      "provisions": 8361,
-      "instrument_ids": 313,
-      "jurisdiction_codes": 36,
+      "provisions": 8428,
+      "instrument_ids": 314,
+      "jurisdiction_codes": 37,
       "worldwide_completeness": "UNKNOWN"
     },
     "publisher_collections": {
       "ca_federal": {
         "state_at_capture": "VERIFIED_CURRENT_PUBLISHER_REVISION",
-        "publisher_head_checked_at": "2026-11-30T03:16:38+00:00",
+        "publisher_head_checked_at": "2026-12-02T05:17:08+00:00",
         "official_head_at_capture": "855cdfc65207a6906c414e09a77d7f93267c5356",
         "indexed_commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
         "frozen_commit": "0507465393c224c0491fc8c17c88340217acc656",
@@ -2818,24 +2918,24 @@
         "state": "RETAINED_CAPTURE"
       },
       "jp_egov": {
-        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/5efc17977b4498139a76b22ba677ae2673bc8d1f/manifest.json",
-        "manifest_sha256": "2d6420f2697e06dec070fc76a51d81abbc3a5412d6a8c9e3973af3536bcfb52d",
-        "indexed_archive_sha256": "393344be1068785027e21d7ffc5f2f5eeda63cdfc35d472429a257feb5de23f9",
-        "official_archive_sha256": "393344be1068785027e21d7ffc5f2f5eeda63cdfc35d472429a257feb5de23f9",
-        "article_index_sha256": "83431f675eefb344d78610f6f6f9181ed5b6183b14e3e26b298f89f73562ace7",
-        "archive_checked_at": "2026-11-30T03:16:35+00:00",
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/270be2b98b7f9354ecb67d9ab5ad55edec72f50e/manifest.json",
+        "manifest_sha256": "4f300f5c296c03f381f77c19556503f0d88a355a37723f2b1330a1bd2f137038",
+        "indexed_archive_sha256": "319b8cf11174d4d2c172d1f7d37572cb38c51c4bb4785dfb698749a00030e174",
+        "official_archive_sha256": "319b8cf11174d4d2c172d1f7d37572cb38c51c4bb4785dfb698749a00030e174",
+        "article_index_sha256": "eaa6a601e351a99cea8ef568237f06d8a669033eddec7542bc79f0ad4ee0593a",
+        "archive_checked_at": "2026-12-02T05:17:16+00:00",
         "archive_state_at_capture": "OFFICIAL_ARCHIVE_SHA256_MATCH",
-        "latest_package_date_at_capture": "20261127",
-        "laws": 8995,
-        "editions": 10379,
-        "article_edition_rows": 990282,
-        "future_flag_editions": 1377,
-        "without_article_elements": 846,
+        "latest_package_date_at_capture": "20261201",
+        "laws": 8996,
+        "editions": 10316,
+        "article_edition_rows": 967384,
+        "future_flag_editions": 1319,
+        "without_article_elements": 847,
         "edition_pair_comparisons": {
-          "ABSENT_LOCATOR": 271,
-          "ADDED_LOCATOR": 2830,
-          "MATCHED": 418947,
-          "TEXT_DIFFERED": 5587
+          "ABSENT_LOCATOR": 267,
+          "ADDED_LOCATOR": 2696,
+          "MATCHED": 396337,
+          "TEXT_DIFFERED": 5301
         },
         "full_archive_rehashed_at_http_issuance": false,
         "applicability": "UNASSESSED",
@@ -2846,25 +2946,27 @@
       "oecd_ai": {
         "kind": "POLICY_INITIATIVE_METADATA",
         "baseline_sha256": "d75a41c4793ddfb947d7dac1f8ab99777dbcc894e2f095a7c37d729db51c1de2",
-        "index_sha256": "d75a41c4793ddfb947d7dac1f8ab99777dbcc894e2f095a7c37d729db51c1de2",
-        "checked_at": "2026-11-30T03:16:32+00:00",
-        "publisher_index_observed_at": "2026-11-30T02:29:02.439412+00:00",
-        "entries": 2714,
+        "index_sha256": "7d3c12860f3d4457d8815cfb0f7ee53eaa8bc46b460389d19b93d8992d11e0cf",
+        "checked_at": "2026-12-02T05:17:06+00:00",
+        "publisher_index_observed_at": "2026-12-01T20:50:59.638718+00:00",
+        "entries": 2705,
         "comparison_counts": {
-          "UNCHANGED": 2714
+          "ABSENT": 9,
+          "REVISED": 1,
+          "UNCHANGED": 2704
         },
         "country_or_territory_codes": 94,
         "organisation_codes": 14,
-        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/b3ff1bd008f573c6f918679e0613ec919ee635e4/manifest.json",
-        "manifest_sha256": "3c713db0a420337d842e60ebffe3022491756abe2ca109a1fed57e93eaacb8e9",
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/e9bf817356acdc8ed653e128edf257b264d9d5b3/manifest.json",
+        "manifest_sha256": "4aaca3c96d8b2d63d733ad8ed256e32ba601b869025145912377803ed4cb44d7",
         "applicability": "UNASSESSED",
         "full_publisher_index_reread_at_issuance": false,
         "state": "RETAINED_INDEX_COMPARISON"
       }
     },
-    "report_sha256": "3dbfd2748d42a52e9c883335a0b67b6617cffa0f1ad3c373094bf2f13e4e47c5"
+    "report_sha256": "94bd20902c5e9ce40152600d837a6cb284b55a511a9a40f98a06cdb318cc236c"
   },
-  "regulatory_receipt_sha256": "8e91bdfaada5451d11f5f656ed92564a9d8073d905c46deb3e36bd944bb1338b",
+  "regulatory_receipt_sha256": "5559175c19d424efe723e65a565edc45a49582af8190fe3cc2971759c5d24949",
   "regulatory_screen": {
     "scope": "BOARD_PUBLICATION",
     "mode": "DATED_RELEASE_CAPTURE",
@@ -2876,7 +2978,7 @@
     "attests": "integrity of this board snapshot as published by the site (NOT a re-measurement)",
     "signer": "did:web:csoai.org#board-attestation-1",
     "alg": "Ed25519",
-    "sig": "b9c3f2fc204bdfb5528a78e736fedf901d29844db1e4aac528409ded66181c86fc82827fad7fbe1ed56df94374c7c9d883bc18f3f6bac72e2b112a8f43971b0e",
+    "sig": "7f162887745a36b40d388330fcb81623ac1135126714b5623c4537eb15c9a51740b3636dde69b0a5f7d7f6a8e82dbd6e637d171a8d29a1bd5d1edf591642e903",
     "public_key_x": "k2fPWb6ctyu8l5at8FYgHsHFit_qoT-DssW3VNbCAXA",
     "sig_input": "Ed25519 over the RAW UTF-8 BYTES (not a digest) of canonical JSON of this payload with the site_attestation field removed. Canonical JSON here means: object keys sorted by code point, recursively; no whitespace (separators ',' and ':'); non-ASCII emitted LITERALLY as UTF-8, never as \\uXXXX escapes (Python ensure_ascii=FALSE — ensure_ascii=True is the wrong reading and will fail, this payload contains non-ASCII characters); numbers serialised by ECMAScript Number::toString, so an integral float renders 0, not 0.0. This is NOT the rule used by the signed measurement cards under /signed/cards/, which were minted with ensure_ascii=TRUE and whose ids are SHA-256 over those bytes — see /signed/HOW-TO-VERIFY.md. The two are deliberately different and are each signed over the bytes they were signed over.",
     "sig_input_ensure_ascii": false,
