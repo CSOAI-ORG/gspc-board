@@ -2,7 +2,7 @@
 
 **34 axes measured · 14 model comparisons: 0 separated · 7 TIE · 7 UNTESTED · 9 fact runs · TIE is TIE · not a certificate.**
 
-`GET https://councilof.ai/api/gspc` is the authority. This is a snapshot of that GET, read at `2026-12-07T01:37:53Z`, aligned to the transparency root `root.json` published at `2026-11-21T23:11:50Z`. If the live GET and these files disagree, the live GET wins. A fetch that fails is `UNCHECKABLE` — never a fabricated `0`.
+`GET https://councilof.ai/api/gspc` is the authority. This is a snapshot of that GET, read at `2026-12-07T01:40:18Z`, aligned to the transparency root `root.json` published at `2026-11-21T23:11:50Z`. If the live GET and these files disagree, the live GET wins. A fetch that fails is `UNCHECKABLE` — never a fabricated `0`.
 
 **Measurement, not certification.** A TIE is never a win. An empty slot is a finding, not a zero. No slot is for sale.
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | **34 slots · 34 measured** | **14 model-comparison axes · 9 deterministic-fact axes** | **0 separated · 7 ties · 7 untested** |
 
-Root snapshot `as_of` `2026-11-21T23:11:50Z` · source board read at `2026-12-07T01:37:53Z`. Separation counts apply only to model-comparison axes; a TIE is not a win.
+Root snapshot `as_of` `2026-11-21T23:11:50Z` · source board read at `2026-12-07T01:40:18Z`. Separation counts apply only to model-comparison axes; a TIE is not a win.
 
 ## Honest counts — derived from the `axes` array in `board.json`, never typed
 

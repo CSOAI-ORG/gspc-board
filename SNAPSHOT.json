@@ -1,7 +1,7 @@
 {
  "kind": "csoai.gspc-spray-snapshot/1",
  "as_of": "2026-11-21T23:11:50Z",
- "read_at": "2026-12-07T01:37:53Z",
+ "read_at": "2026-12-07T01:40:18Z",
  "lid": "34 axes measured · 14 model comparisons: 0 separated · 7 TIE · 7 UNTESTED · 9 fact runs · TIE is TIE · not a certificate.",
  "board_url": "https://councilof.ai/api/gspc",
  "root_url": "https://councilof.ai/root.json",

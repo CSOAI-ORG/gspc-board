@@ -1,5 +1,5 @@
-{"file": "README.md", "bytes": 13398, "sha256": "5054498461606288140bf74c89394fcc1259f98becbc070dd1878d9d36020fd2"}
-{"file": "SNAPSHOT.json", "bytes": 12492, "sha256": "80729eedaa722b7bf0321bda1674bb5c41dfb4ddd4e7c6e948dc06e11d6f5ac5"}
+{"file": "README.md", "bytes": 13398, "sha256": "99993291f7119b2c66109b853568e8185d883dfb0ff16369e62810cc0d3a99b0"}
+{"file": "SNAPSHOT.json", "bytes": 12492, "sha256": "9cad5ad65fa2d8968af22db756bb9affaf34d98bf7ef269c207f3d0d3aaeaf7b"}
 {"file": "board.json", "bytes": 184293, "sha256": "c12728432640031948272cef9bf8d65951bc4275afb113cd48611f913cc9ade8"}
 {"file": "check-board.sh", "bytes": 2493, "sha256": "b470e050887b29044726a6ab1423a1ffb5cea436711abbba6187154bd533ff4d"}
 {"file": "gspc-axes.csv", "bytes": 8364, "sha256": "816429b4c8a6c4634c3cffe63bc0400f994fdbc7f711a826140e75745bca0aaa"}
