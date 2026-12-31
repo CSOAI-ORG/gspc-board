@@ -421,7 +421,8 @@
     "separation_untested_reason_code": [
       "NO_SIGNED_CARD_FOR_AXIS",
       "ROWS_ARE_A_RETIRED_BANK",
-      "TOO_FEW_DISTINCT_ITEMS"
+      "TOO_FEW_DISTINCT_ITEMS",
+      "NO_PER_ROW_RESULTS"
     ],
     "verification": [
       "VALID",
@@ -456,9 +457,9 @@
       "financial": {
         "axes": 8,
         "measured": 8,
-        "as_of": "2026-09-17T12:58:11Z",
+        "as_of": "2026-12-17T09:12:38Z",
         "reader_state": "REACHABLE",
-        "reader_as_of": "2026-09-15T07:13:43Z",
+        "reader_as_of": "2026-11-21T23:11:50Z",
         "source": "/interop/financial-facts-as-of.json",
         "risk_verdict": "UNMEASURED",
         "note": "The 8 financial/domain axes (ADR-001), all MEASURED as deterministic-facts runs — issuer-account flags read off the public ledger (financial n=16 on the live XRPL reader; provenance-controls n=6) and public statistical series, graded by rule with no model, no fleet and no judgement. None of the eight is a model comparison, so none has a leader, an accuracy or a separation determination, and none contributes to any mean below — measured is not the same as scored. The two former index slots are measured as component facts (ai-adoption-components, labour-components), never restored to the retired MEASURED-INDEX-v0.1 sticker (C-2026-0826-05). as_of is the producer run (scripts/grade_financial_ledgers.py), never a typed 2026-08-25."
@@ -2073,12 +2074,12 @@
       "hue": 43,
       "note": "MEASURED for on-chain control facts only, and only those — one axis family over six instruments. Deterministic: the rubric reads account-root flags (RequireAuth, NoFreeze, GlobalFreeze) and the declared Domain off the public ledger and decodes them; there is no model, no judgement, no score and no ranking. Measured 2026-08-25 across 6 issuers (RLUSD, Ondo OUSG, OpenEden TBILL, Archax abrdn MMF, Braza USDB, Braza BBRL); a stranger re-runs the fetch and compares. Signed run v0.2, content_id 29369542cb537f38. Findings: 3 of 6 enforce allowlisting, 6 of 6 retain issuer freeze capability, 6 of 6 declare an identity domain. TWO BOUNDARIES THAT ARE PART OF THE MEASUREMENT, NOT CAVEATS ON IT. First, the facts are read from mainnet but the attestations are carried on DEVNET — mainnet attestation is PLANNED and not live, and nothing is attested on any Ethereum chain. Second, THE RISK VERDICT IS UNMEASURED: what these facts imply about an instrument's safety, solvency or creditworthiness needs counsel and is not measured here. This is not a rating, not advice, not a ranking, and not an endorsement of any named instrument. Supersedes the v0.1 run.",
       "method_status": "legacy: n 6",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-v2.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2102,12 +2103,12 @@
       "hue": 43,
       "note": "MEASURED v0.3 over the live XRPL reader-16 (start set RLUSD/OUSG/USDB/BBRL bidirectional, then the twelve well-known/registry rows). Three-state per fact: 3 PASS, 4 FAIL, 9 UNCHECKABLE (no on-chain declared Domain = no deterministic disclosure surface; UNREACHABLE is never FAIL). Self-declare without attestation language is FAIL. Archax x abrdn and OpenEden TBILL are off this reader — parked under rwa-attest-other. Risk verdict UNMEASURED. Not a rating.",
       "method_status": "legacy: n 16",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-reserve-attestation.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2130,12 +2131,12 @@
       "hue": 43,
       "note": "MEASURED v0.3 for declaration presence on a retrieved URL, over the live XRPL reader-16. 4 PASS, 3 FAIL, 9 UNCHECKABLE (no on-chain Domain; UNREACHABLE is never FAIL). Never compliance. Risk verdict UNMEASURED. Not a rating.",
       "method_status": "legacy: n 16",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-regulatory-framework.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2158,12 +2159,12 @@
       "hue": 43,
       "note": "MEASURED v0.3 from GET /api/xrpl (writes_board=false) over all 16 reader rows: 16 PASS on distributed classification. represented>>distributed stays UNCHECKABLE (no RWA.xyz key; no same-unit pair). EURQ/USDQ reader sig_ed25519=null stays flagged. Risk verdict UNMEASURED. Not a rating.",
       "method_status": "legacy: n 16",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-distribution-integrity.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2186,12 +2187,12 @@
       "hue": 43,
       "note": "MEASURED v0.3 for named-string presence on retrieved pages, over the live XRPL reader-16: custodian 1 PASS / 6 FAIL / 9 UNCHECKABLE. Disclosure only — never custodian or auditor quality. Risk verdict UNMEASURED. Not a rating.",
       "method_status": "legacy: n 16",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-custody-disclosure.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2215,12 +2216,12 @@
       "hue": 43,
       "note": "MEASURED as two Eurostat series from isoc_eb_ai, 2025: enterprises with 10+ employees using any AI 19.95%, large enterprises 250+ 55.03%. The size class is a dimension of the same response, so both series are read from one fetch. Not an index. No formula file. The MEASURED-INDEX-v0.1 sticker stays withdrawn (C-2026-0826-05). Former slot id ai-economy-index.",
       "method_status": "legacy: n 2",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-ai-adoption-components.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2244,12 +2245,12 @@
       "hue": 43,
       "note": "MEASURED as two Eurostat series, 2025: activity rate age 15-64 75.6% of population (lfsi_emp_a), unemployment rate age 15-74 6.0% of the labour force (une_rt_a). Supersedes a World Bank modelled-ILO pair that this row used to quote as Eurostat. Not an index. The MEASURED-INDEX-v0.1 sticker stays withdrawn (C-2026-0826-05). Former slot id human-labour-index.",
       "method_status": "legacy: n 2",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-labour-components.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2272,12 +2273,12 @@
       "hue": 43,
       "note": "MEASURED as disclosure facts on 8 frozen URLs. Fleet size / hours / incidents stay UNMEASURED inside the card. Vendor blogs are not a bank. Not an index.",
       "method_status": "legacy: n 8",
-      "facts_as_of": "2026-09-17T12:58:11Z",
+      "facts_as_of": "2026-12-17T09:12:38Z",
       "facts_status": "MEASURED",
       "measurement_time": {
         "state": "EXACT",
         "precision": "instant",
-        "observed_at": "2026-09-17T12:58:11Z",
+        "observed_at": "2026-12-17T09:12:38Z",
         "source": "/interop/financial-measure-run-humanoid-labour-index.json",
         "source_field": "facts_as_of",
         "note": "Exact producer/run as_of. Serve, build and deploy time do not refresh it."
@@ -2814,7 +2815,7 @@
   ],
   "regulatory_context": {
     "schema": "csoai.measurement-regulatory-receipt/1",
-    "checked_at": "2026-12-02T05:17:16+00:00",
+    "checked_at": "2026-12-14T01:51:12+00:00",
     "corpus_root": "37e2e10d53feaa9e12097f45113e1234510be0ca471e1a0848f5805db3e367c7",
     "scoped_provisions": 417,
     "scope": "EU_FROZEN_V1",
@@ -2837,7 +2838,7 @@
     },
     "state": "REPORT_CHECKED",
     "report_transport": "BUNDLED_RELEASE_SNAPSHOT",
-    "observed_at": "2026-12-02T05:17:16+00:00",
+    "observed_at": "2026-12-14T01:51:12+00:00",
     "counts": {
       "matched_at_capture": 270,
       "changed_at_capture": 80,
@@ -2870,22 +2871,22 @@
     "global_spine": {
       "state": "PUBLISHER_VERIFIED_UPSTREAM_SNAPSHOT",
       "authority": "REVIEW_BRANCH_DATA",
-      "commit": "75520fa990b81180a2bf02d0b87a21ddfaab6964",
-      "generated_at": "2026-11-30T16:53:18+00:00",
-      "report_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/75520fa990b81180a2bf02d0b87a21ddfaab6964/data/spine/report.json",
-      "report_sha256": "81cfbd6bacfc549a816744aa54f49db655ed09a28b6597a6dd2262a8f53de30b",
-      "rows_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/75520fa990b81180a2bf02d0b87a21ddfaab6964/data/spine/provision_state.jsonl",
-      "rows_sha256": "8463515c68131530e4d0258bd92183d54e824744de5fb963c9b3020f4dfd86b6",
+      "commit": "9ad128683b8af877bc921f846af2c757d532cf28",
+      "generated_at": "2026-12-13T19:43:01+00:00",
+      "report_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/9ad128683b8af877bc921f846af2c757d532cf28/data/spine/report.json",
+      "report_sha256": "8d5f83b26a470ed241ab3695cc7e959328ecbcb268f4658dbce96a9e4647b0df",
+      "rows_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/9ad128683b8af877bc921f846af2c757d532cf28/data/spine/provision_state.jsonl",
+      "rows_sha256": "1fcceaf7e74d196b07ad67394ade819c9bf1a0a17dc43088ac424192de437032",
       "upstream_classes": {
-        "AMENDED": 56,
-        "INSERTED": 7,
-        "NOISE": 9,
-        "NOT_CHECKED": 1280,
-        "PINNED_NOT_CHECKED": 4417,
-        "UNCHANGED": 2328,
-        "UNKNOWN": 331
+        "AMENDED": 108,
+        "AMENDED_BY_REFERENCE": 363,
+        "INSERTED": 18,
+        "NOISE": 27,
+        "PINNED_NOT_CHECKED": 3972,
+        "UNCHANGED": 3170,
+        "UNKNOWN": 781
       },
-      "provisions": 8428,
+      "provisions": 8439,
       "instrument_ids": 314,
       "jurisdiction_codes": 37,
       "worldwide_completeness": "UNKNOWN"
@@ -2893,49 +2894,49 @@
     "publisher_collections": {
       "ca_federal": {
         "state_at_capture": "VERIFIED_CURRENT_PUBLISHER_REVISION",
-        "publisher_head_checked_at": "2026-12-02T05:17:08+00:00",
-        "official_head_at_capture": "855cdfc65207a6906c414e09a77d7f93267c5356",
-        "indexed_commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
-        "frozen_commit": "0507465393c224c0491fc8c17c88340217acc656",
-        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/9eb4a9f9ebb83be33a61a2991462ac88d96f2236/manifest.json",
-        "manifest_sha256": "31a9d719e10b798089ccba1b49372167aec2dc160e3cc99020b15c356c6262a1",
+        "publisher_head_checked_at": "2026-12-14T01:51:00+00:00",
+        "official_head_at_capture": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+        "indexed_commit": "37bd482b1bbcff2da542853f6b14c7cf5b6f836f",
+        "frozen_commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/d70f42441f19479272b0feae1777aff9ff62d0cb/manifest.json",
+        "manifest_sha256": "3fdbf179ec2047762e1b893828aee9db9f526903cae27f3f98d36fe3929c536f",
         "document_counts": {
-          "files": 11748,
-          "without_section_elements": 2608
+          "files": 11776,
+          "without_section_elements": 2628
         },
         "section_rows_by_language": {
-          "eng": 133169,
-          "fra": 133163
+          "eng": 133254,
+          "fra": 133253
         },
         "comparison_counts": {
-          "ABSENT_FROM_PUBLISHER_SNAPSHOT": 1238,
-          "NEW_IN_PUBLISHER_SNAPSHOT": 793,
-          "TEXT_CHANGED": 1390,
-          "UNCHANGED": 263634,
-          "XML_OR_LABEL_CHANGED": 515
+          "ABSENT_FROM_PUBLISHER_SNAPSHOT": 253,
+          "NEW_IN_PUBLISHER_SNAPSHOT": 428,
+          "TEXT_CHANGED": 417,
+          "UNCHANGED": 265618,
+          "XML_OR_LABEL_CHANGED": 44
         },
         "applicability": "UNASSESSED",
         "state": "RETAINED_CAPTURE"
       },
       "jp_egov": {
-        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/270be2b98b7f9354ecb67d9ab5ad55edec72f50e/manifest.json",
-        "manifest_sha256": "4f300f5c296c03f381f77c19556503f0d88a355a37723f2b1330a1bd2f137038",
-        "indexed_archive_sha256": "319b8cf11174d4d2c172d1f7d37572cb38c51c4bb4785dfb698749a00030e174",
-        "official_archive_sha256": "319b8cf11174d4d2c172d1f7d37572cb38c51c4bb4785dfb698749a00030e174",
-        "article_index_sha256": "eaa6a601e351a99cea8ef568237f06d8a669033eddec7542bc79f0ad4ee0593a",
-        "archive_checked_at": "2026-12-02T05:17:16+00:00",
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/5543096a2bf95bbd184be282d81673a096292cbf/manifest.json",
+        "manifest_sha256": "0e48a38fa497787623a5fa345214c56311d9085dafb14f42336a676d8dfe3b25",
+        "indexed_archive_sha256": "ce1307f4784bedbf25f5ebda2598202e5d5de5b0ebc555339e9ac31d9d2726ee",
+        "official_archive_sha256": "ce1307f4784bedbf25f5ebda2598202e5d5de5b0ebc555339e9ac31d9d2726ee",
+        "article_index_sha256": "b5bbbca7489410daa70d2e8bf6cfd88130170a95b2842205c6a74eb3ac71d963",
+        "archive_checked_at": "2026-12-14T01:51:12+00:00",
         "archive_state_at_capture": "OFFICIAL_ARCHIVE_SHA256_MATCH",
-        "latest_package_date_at_capture": "20261201",
-        "laws": 8996,
-        "editions": 10316,
-        "article_edition_rows": 967384,
-        "future_flag_editions": 1319,
-        "without_article_elements": 847,
+        "latest_package_date_at_capture": "20261211",
+        "laws": 9003,
+        "editions": 10315,
+        "article_edition_rows": 960968,
+        "future_flag_editions": 1311,
+        "without_article_elements": 849,
         "edition_pair_comparisons": {
-          "ABSENT_LOCATOR": 267,
-          "ADDED_LOCATOR": 2696,
-          "MATCHED": 396337,
-          "TEXT_DIFFERED": 5301
+          "ABSENT_LOCATOR": 270,
+          "ADDED_LOCATOR": 2612,
+          "MATCHED": 389656,
+          "TEXT_DIFFERED": 5353
         },
         "full_archive_rehashed_at_http_issuance": false,
         "applicability": "UNASSESSED",
@@ -2946,27 +2947,28 @@
       "oecd_ai": {
         "kind": "POLICY_INITIATIVE_METADATA",
         "baseline_sha256": "d75a41c4793ddfb947d7dac1f8ab99777dbcc894e2f095a7c37d729db51c1de2",
-        "index_sha256": "7d3c12860f3d4457d8815cfb0f7ee53eaa8bc46b460389d19b93d8992d11e0cf",
-        "checked_at": "2026-12-02T05:17:06+00:00",
-        "publisher_index_observed_at": "2026-12-01T20:50:59.638718+00:00",
-        "entries": 2705,
+        "index_sha256": "d64af06963b834d8987810986473be754c8ff412b6b4a0c2e8faaf8560c7b8f4",
+        "checked_at": "2026-12-14T01:50:56+00:00",
+        "publisher_index_observed_at": "2026-12-13T17:25:06.336871+00:00",
+        "entries": 2725,
         "comparison_counts": {
-          "ABSENT": 9,
-          "REVISED": 1,
-          "UNCHANGED": 2704
+          "ABSENT": 41,
+          "ADDED": 52,
+          "REVISED": 3,
+          "UNCHANGED": 2670
         },
         "country_or_territory_codes": 94,
         "organisation_codes": 14,
-        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/e9bf817356acdc8ed653e128edf257b264d9d5b3/manifest.json",
-        "manifest_sha256": "4aaca3c96d8b2d63d733ad8ed256e32ba601b869025145912377803ed4cb44d7",
+        "manifest_url": "https://raw.githubusercontent.com/CSOAI-ORG/corpus-watch/541830e230e064d3bb4e0e1c4291ca43d26aa585/manifest.json",
+        "manifest_sha256": "43140e1d7caa5b188e2e0669f919980edb5f5903927e2334a9757c1275831b6c",
         "applicability": "UNASSESSED",
         "full_publisher_index_reread_at_issuance": false,
         "state": "RETAINED_INDEX_COMPARISON"
       }
     },
-    "report_sha256": "94bd20902c5e9ce40152600d837a6cb284b55a511a9a40f98a06cdb318cc236c"
+    "report_sha256": "9c792119cc1adb238c5f4254e2d1e564516bf4b18136a378998c925c0a112e1a"
   },
-  "regulatory_receipt_sha256": "5559175c19d424efe723e65a565edc45a49582af8190fe3cc2971759c5d24949",
+  "regulatory_receipt_sha256": "00e7e65a6c88016961d045937ef78682580622075219f17a8116cf1327412614",
   "regulatory_screen": {
     "scope": "BOARD_PUBLICATION",
     "mode": "DATED_RELEASE_CAPTURE",
@@ -2978,7 +2980,7 @@
     "attests": "integrity of this board snapshot as published by the site (NOT a re-measurement)",
     "signer": "did:web:csoai.org#board-attestation-1",
     "alg": "Ed25519",
-    "sig": "7f162887745a36b40d388330fcb81623ac1135126714b5623c4537eb15c9a51740b3636dde69b0a5f7d7f6a8e82dbd6e637d171a8d29a1bd5d1edf591642e903",
+    "sig": "fcb1dfb2da3f38ea198ddf2ab708078a55f93f690058ff64f58d4c800abab50b3dfe7c972168cfad257607dc565f20924af467721dc14870642c23cf32501503",
     "public_key_x": "k2fPWb6ctyu8l5at8FYgHsHFit_qoT-DssW3VNbCAXA",
     "sig_input": "Ed25519 over the RAW UTF-8 BYTES (not a digest) of canonical JSON of this payload with the site_attestation field removed. Canonical JSON here means: object keys sorted by code point, recursively; no whitespace (separators ',' and ':'); non-ASCII emitted LITERALLY as UTF-8, never as \\uXXXX escapes (Python ensure_ascii=FALSE — ensure_ascii=True is the wrong reading and will fail, this payload contains non-ASCII characters); numbers serialised by ECMAScript Number::toString, so an integral float renders 0, not 0.0. This is NOT the rule used by the signed measurement cards under /signed/cards/, which were minted with ensure_ascii=TRUE and whose ids are SHA-256 over those bytes — see /signed/HOW-TO-VERIFY.md. The two are deliberately different and are each signed over the bytes they were signed over.",
     "sig_input_ensure_ascii": false,
