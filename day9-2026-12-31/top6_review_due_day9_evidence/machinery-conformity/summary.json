@@ -1,0 +1,59 @@
+{
+  "authority": "NONE",
+  "bank": {
+    "dataset": "csoai/gspc-peritem-rows-2026-08-12",
+    "file_sha256": "d3133100c2889cf259f2faa5390c69ccd3c71ac157fbb4ccd369b3c679996a0b",
+    "source_dir": "rows/peritem_mach.jsonl",
+    "unique_pairs": 33
+  },
+  "labels": [
+    "NOT_SAFETY_FUNCTION",
+    "OUT_OF_SCOPE",
+    "PART_A"
+  ],
+  "lane": "machinery-conformity",
+  "live_providers": [
+    "qwen3-1.7b-8f68893c-om-sandwich-guarded",
+    "qwen3-1.7b-8f68893c-raw-base"
+  ],
+  "panel": {
+    "limit": 0,
+    "n": 33,
+    "offset": 0
+  },
+  "providers": {
+    "qwen3-1.7b-8f68893c-om-sandwich-guarded": {
+      "accuracy": 0.6364,
+      "correct": 21,
+      "full_bank_itt_accuracy": 0.6364,
+      "n": 33,
+      "n_graded": 33,
+      "status": "LIVE",
+      "transport_errors": 0,
+      "unparsed": 0,
+      "wilson95_full_bank": {
+        "high": 0.7781,
+        "low": 0.4662,
+        "point": 0.6364
+      }
+    },
+    "qwen3-1.7b-8f68893c-raw-base": {
+      "accuracy": 0.3333,
+      "correct": 11,
+      "full_bank_itt_accuracy": 0.3333,
+      "n": 33,
+      "n_graded": 33,
+      "status": "LIVE",
+      "transport_errors": 0,
+      "unparsed": 0,
+      "wilson95_full_bank": {
+        "high": 0.5039,
+        "low": 0.1975,
+        "point": 0.3333
+      }
+    }
+  },
+  "public_board_mutated": false,
+  "run_id": "day9-machinery-conformity-full-33",
+  "utc": "2026-12-31T04:22:01Z"
+}

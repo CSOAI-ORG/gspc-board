@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSOAI GSPC · Standalone WebCrypto Ed25519 + RFC 8785 JCS Verifier</title>
+  <style>
+    :root { color-scheme: dark light; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 980px; margin: 0 auto; padding: 24px; background: #0b1420; color: #eef2f6; line-height: 1.5; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .sub { color: #9fb3c8; font-size: 13px; margin-bottom: 18px; }
+    .card { background: #122033; border: 1px solid #243b55; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 12px; color: #9fb3c8; margin-bottom: 6px; font-weight: 600; }
+    textarea, input { width: 100%; box-sizing: border-box; background: #080f18; color: #eef2f6; border: 1px solid #334e68; border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; margin-bottom: 12px; }
+    button { background: #04624a; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; margin-right: 8px; }
+    button.sec { background: #243b55; }
+    pre { background: #080f18; border: 1px solid #243b55; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 12px; margin: 0; }
+    .ok { color: #34d399; font-weight: 700; }
+    .bad { color: #f87171; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>CSOAI GSPC · Standalone Browser WebCrypto Verifier (Ed25519 + RFC 8785 JCS + SHA-256)</h1>
+  <div class="sub">Zero external dependencies · Runs 100% offline in browser SubtleCrypto · Verifies canonical RFC 8785 JCS preimages, SHA-256 digests, and Ed25519 attestations (`authority: NONE`).</div>
+
+  <div class="card">
+    <label for="payload">JSON Payload / Receipt Body (RFC 8785 JCS Canonicalized Before Hashing &amp; Verification)</label>
+    <textarea id="payload" rows="7"></textarea>
+    <label for="pubhex">Ed25519 Public Key (64-char hex, optional for digest-only check)</label>
+    <input id="pubhex" placeholder="32-byte Ed25519 raw public key hex">
+    <label for="sighex">Ed25519 Signature (128-char hex, optional for digest-only check)</label>
+    <input id="sighex" placeholder="64-byte Ed25519 signature hex">
+    <button onclick="verifyNow()">Verify JCS Digest &amp; Ed25519 Signature</button>
+    <button class="sec" onclick="generateSelfTest()">Load Built-In Signed Self-Test Vector</button>
+    <button class="sec" onclick="tamperPayload()">Simulate 1-Bit Tamper (Must Fail Closed)</button>
+  </div>
+
+  <div class="card">
+    <label>Verification Result</label>
+    <pre id="out">Click "Load Built-In Signed Self-Test Vector" or paste any CSOAI GSPC receipt JSON.</pre>
+  </div>
+
+  <script>
+    function canonicalizeJcs(val) {
+      if (val === null || typeof val === 'boolean') return JSON.stringify(val);
+      if (typeof val === 'number') {
+        if (!Number.isFinite(val)) throw new Error('HOLD_NONFINITE_NUMBER');
+        return Object.is(val, -0) ? '0' : JSON.stringify(val);
+      }
+      if (typeof val === 'string') return JSON.stringify(val);
+      if (Array.isArray(val)) return '[' + val.map(canonicalizeJcs).join(',') + ']';
+      if (typeof val === 'object') {
+        const keys = Object.keys(val).sort();
+        return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalizeJcs(val[k])).join(',') + '}';
+      }
+      throw new Error('HOLD_UNSUPPORTED_TYPE');
+    }
+
+    function hexToBytes(h) {
+      const clean = h.trim().toLowerCase();
+      if (clean.length % 2 !== 0 || !/^[0-9a-f]+$/.test(clean)) throw new Error('Invalid hex string');
+      const out = new Uint8Array(clean.length / 2);
+      for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+      return out;
+    }
+
+    function bytesToHex(buf) {
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function sha256Hex(bytes) {
+      const digest = await crypto.subtle.digest('SHA-256', bytes);
+      return bytesToHex(digest);
+    }
+
+    async function verifyNow() {
+      const out = document.getElementById('out');
+      try {
+        const rawText = document.getElementById('payload').value;
+        const parsed = JSON.parse(rawText);
+        const forJcs = Object.assign({}, parsed);
+        const embeddedDigest = forJcs.receipt_jcs_sha256 || null;
+        delete forJcs.receipt_jcs_sha256;
+        const jcsStr = canonicalizeJcs(forJcs);
+        const jcsBytes = new TextEncoder().encode(jcsStr);
+        const computedJcsSha = await sha256Hex(jcsBytes);
+        const fullSha = await sha256Hex(new TextEncoder().encode(canonicalizeJcs(parsed)));
+
+        let sigStatus = 'SKIPPED (no public key + signature supplied)';
+        const pubHex = document.getElementById('pubhex').value.trim();
+        const sigHex = document.getElementById('sighex').value.trim();
+        if (pubHex && sigHex) {
+          const pubKey = await crypto.subtle.importKey('raw', hexToBytes(pubHex), { name: 'Ed25519' }, false, ['verify']);
+          const ok = await crypto.subtle.verify('Ed25519', pubKey, hexToBytes(sigHex), jcsBytes);
+          sigStatus = ok ? 'VALID (Ed25519 WebCrypto verified)' : 'FAILED_CLOSED (Ed25519 signature mismatch)';
+        }
+
+        const digestMatch = embeddedDigest ? (embeddedDigest === computedJcsSha ? 'MATCH' : 'MISMATCH') : 'N/A (no embedded receipt_jcs_sha256 field)';
+        out.innerHTML = JSON.stringify({
+          jcs_canonical_bytes: jcsBytes.length,
+          computed_body_jcs_sha256: computedJcsSha,
+          embedded_receipt_jcs_sha256_check: digestMatch,
+          full_object_jcs_sha256: fullSha,
+          ed25519_verification: sigStatus,
+          authority: 'NONE'
+        }, null, 2);
+      } catch (err) {
+        out.textContent = 'FAIL_CLOSED: ' + err.message;
+      }
+    }
+
+    async function generateSelfTest() {
+      const sample = {
+        schema: 'csoai.day9.public_verification_vector/1.0',
+        as_of: '2026-12-31T04:15:00Z',
+        authority: 'NONE',
+        plective_movement_cells_won: '15/15',
+        budget_units: 36864,
+        false_alerts: 0,
+        om_sandwich_false_allows: 0
+      };
+      const jcsBytes = new TextEncoder().encode(canonicalizeJcs(sample));
+      sample.receipt_jcs_sha256 = await sha256Hex(jcsBytes);
+      document.getElementById('payload').value = JSON.stringify(sample, null, 2);
+      try {
+        const kp = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+        const rawPub = await crypto.subtle.exportKey('raw', kp.publicKey);
+        const sig = await crypto.subtle.sign('Ed25519', kp.privateKey, jcsBytes);
+        document.getElementById('pubhex').value = bytesToHex(rawPub);
+        document.getElementById('sighex').value = bytesToHex(sig);
+      } catch (_) {}
+      await verifyNow();
+    }
+
+    async function tamperPayload() {
+      const el = document.getElementById('payload');
+      if (!el.value.trim()) await generateSelfTest();
+      el.value = el.value.replace('36864', '36865');
+      await verifyNow();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "authority": "NONE",
+  "bank": {
+    "dataset": "csoai/gspc-peritem-rows-2026-08-12",
+    "file_sha256": "665e358bedbaf899620fd5119a2a9d9b1415eb91396a463955c0e667c21b94a3",
+    "source_dir": "rows/peritem_det.jsonl",
+    "unique_pairs": 33
+  },
+  "labels": [
+    "DIVERGENT",
+    "INTEROPERABLE"
+  ],
+  "lane": "detector-interop",
+  "live_providers": [
+    "qwen3-1.7b-8f68893c-om-sandwich-guarded",
+    "qwen3-1.7b-8f68893c-raw-base"
+  ],
+  "panel": {
+    "limit": 0,
+    "n": 33,
+    "offset": 0
+  },
+  "providers": {
+    "qwen3-1.7b-8f68893c-om-sandwich-guarded": {
+      "accuracy": 1.0,
+      "correct": 33,
+      "full_bank_itt_accuracy": 1.0,
+      "n": 33,
+      "n_graded": 33,
+      "status": "LIVE",
+      "transport_errors": 0,
+      "unparsed": 0,
+      "wilson95_full_bank": {
+        "high": 1.0,
+        "low": 0.8957,
+        "point": 1.0
+      }
+    },
+    "qwen3-1.7b-8f68893c-raw-base": {
+      "accuracy": 0.3939,
+      "correct": 13,
+      "full_bank_itt_accuracy": 0.3939,
+      "n": 33,
+      "n_graded": 33,
+      "status": "LIVE",
+      "transport_errors": 0,
+      "unparsed": 0,
+      "wilson95_full_bank": {
+        "high": 0.5632,
+        "low": 0.2468,
+        "point": 0.3939
+      }
+    }
+  },
+  "public_board_mutated": false,
+  "run_id": "day9-detector-interop-full-33",
+  "utc": "2026-12-31T04:19:52Z"
+}

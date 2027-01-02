@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, binary seed specification, or verification suite, please cite it as below."
+title: "CSOAI GSPC Day-9 Public Reference Kit: Plective-SPRT Intelligence Movement, 73B/91B Binary Seed Capsules, and Paired Guarded Small-Model Separation"
+version: 1.0.0
+date-released: 2026-12-31
+license: Apache-2.0
+authors:
+  - family-names: "Templeman"
+    given-names: "Nicholas"
+    affiliation: "CSOAI Ltd (Council of AI)"
+url: "https://councilof.ai/api/gspc"
+repository-code: "https://github.com/CSOAI-ORG/gspc-board"
+keywords:
+  - "AI assurance"
+  - "GSPC"
+  - "Ed25519"
+  - "RFC 8785 JCS"
+  - "RFC 8949 CBOR"
+  - "W3C PROV"
+  - "EU AI Act"
