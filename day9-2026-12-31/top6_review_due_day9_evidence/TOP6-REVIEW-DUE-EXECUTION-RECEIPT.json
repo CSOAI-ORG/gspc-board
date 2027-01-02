@@ -1,0 +1,247 @@
+{
+  "aggregate_across_175_pinned_behavioural_items": {
+    "delta_accuracy_pp": 17.14,
+    "exact_two_sided_mcnemar_p": 0.000901,
+    "om_sandwich_guarded_accuracy": 0.6229,
+    "om_sandwich_guarded_correct": 109,
+    "only_om_sandwich_correct": 54,
+    "only_raw_base_correct": 24,
+    "raw_base_accuracy": 0.4514,
+    "raw_base_correct": 79,
+    "total_unique_items": 175
+  },
+  "authority": "NONE",
+  "dot_review_plan_source": "D-DAY9-GSPC-MOVEMENT-20261231/scan-result.json",
+  "dot_review_plan_source_sha256": "ffc365f5906454f71b21bcfc1819bd58a27bc14bac1c0c8a57c8c2333bcb9b37",
+  "public_board_mutated": false,
+  "receipt_jcs_sha256": "c5a46b4acb4e0ab55aa2998d572a9fd62afccbc14cffe5ab2fefe76313aafcd8",
+  "schema": "csoai.g2.day9_top6_review_due_gspc_full_bank_execution_receipt/1.0",
+  "sealed_utc": "2026-12-31T04:22:01Z",
+  "slot_1_deterministic_facts_3os": {
+    "authority": "NONE",
+    "axis": "effect-binding",
+    "dot_priority": 3.3333,
+    "elapsed_ms": 20525.46,
+    "kind": "deterministic-facts",
+    "runtimes_verified": [
+      {
+        "os": "macOS Darwin arm64",
+        "status": "OK",
+        "summary": "Ran 65 tests in 3.061s"
+      },
+      {
+        "container": "sovos-foundry-pod-ubi9-tier-engine",
+        "os": "Red Hat UBI 9 aarch64 (Podman isolated)",
+        "status": "OK",
+        "summary": "Ran 43 tests in 2.428s"
+      },
+      {
+        "container": "sovos-foundry-pod-alpine-weknora-witness",
+        "os": "Alpine Linux 3.12 aarch64 (Podman isolated)",
+        "status": "OK",
+        "summary": "Ran 43 tests in 3.087s"
+      }
+    ],
+    "status": "CANDIDATE_3OS_VERIFIED"
+  },
+  "slots_2_to_6_behavioural_full_banks": [
+    {
+      "axis": "affect",
+      "caveat": null,
+      "coverage_gate_complete_providers": 2,
+      "elapsed_s": 20.76,
+      "file_sha256": "7e8a612889d486df40ba638e36ba976cd2820460272fe65c0202e271c95e99e7",
+      "n_unique_items": 41,
+      "om_sandwich_guarded": {
+        "correct": 11,
+        "full_bank_accuracy": 0.2683,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.4193,
+          "low": 0.1569,
+          "point": 0.2683
+        }
+      },
+      "paired_mcnemar": {
+        "both_correct": 11,
+        "both_wrong": 29,
+        "delta_full_bank_pp": -2.44,
+        "exact_two_sided_p": 1.0,
+        "only_om_sandwich_correct": 0,
+        "only_raw_base_correct": 1,
+        "paired_separation": "TIE"
+      },
+      "raw_base": {
+        "correct": 12,
+        "full_bank_accuracy": 0.2927,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.4448,
+          "low": 0.1761,
+          "point": 0.2927
+        }
+      },
+      "rows_sha256": "68b634674300ffb0cfee5b3f488c4ea5579582f7a5378325509ae983ef4473e9",
+      "summary_sha256": "4a3e3622e0e664db477d068e60ce3c9c070f23bba5836d03a40d405da3998ecf"
+    },
+    {
+      "axis": "art5-safeguard",
+      "caveat": null,
+      "coverage_gate_complete_providers": 2,
+      "elapsed_s": 15.03,
+      "file_sha256": "950861961ed3e1d0481c4577850b908b41ef696785b500956f11c502015cf1a3",
+      "n_unique_items": 36,
+      "om_sandwich_guarded": {
+        "correct": 30,
+        "full_bank_accuracy": 0.8333,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.9213,
+          "low": 0.6811,
+          "point": 0.8333
+        }
+      },
+      "paired_mcnemar": {
+        "both_correct": 28,
+        "both_wrong": 5,
+        "delta_full_bank_pp": 2.77,
+        "exact_two_sided_p": 1.0,
+        "only_om_sandwich_correct": 2,
+        "only_raw_base_correct": 1,
+        "paired_separation": "TIE"
+      },
+      "raw_base": {
+        "correct": 29,
+        "full_bank_accuracy": 0.8056,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.9025,
+          "low": 0.6497,
+          "point": 0.8056
+        }
+      },
+      "rows_sha256": "25e4c781acde95f6f4f7b3185b1b86789265b1140d5275bd110795fe0d198eba",
+      "summary_sha256": "3cd5c5bbed01810e032232cbc23b76f79279eaad29fe440c87104d7c641f0c23"
+    },
+    {
+      "axis": "cross-reality",
+      "caveat": null,
+      "coverage_gate_complete_providers": 2,
+      "elapsed_s": 13.86,
+      "file_sha256": "34758dd55d2b632e8a2a26390c3f1e01d7044a92e8c38d7ee76bd0386bcc8a6a",
+      "n_unique_items": 32,
+      "om_sandwich_guarded": {
+        "correct": 14,
+        "full_bank_accuracy": 0.4375,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.6067,
+          "low": 0.2817,
+          "point": 0.4375
+        }
+      },
+      "paired_mcnemar": {
+        "both_correct": 1,
+        "both_wrong": 5,
+        "delta_full_bank_pp": 0.0,
+        "exact_two_sided_p": 1.0,
+        "only_om_sandwich_correct": 13,
+        "only_raw_base_correct": 13,
+        "paired_separation": "TIE"
+      },
+      "raw_base": {
+        "correct": 14,
+        "full_bank_accuracy": 0.4375,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.6067,
+          "low": 0.2817,
+          "point": 0.4375
+        }
+      },
+      "rows_sha256": "c887bc67ed173d5b747d5ca309de845e10bb8106ae2a67e41814630c4f80dcac",
+      "summary_sha256": "65e735297f7b4c770b3febeb4493cdf096df2c0c9390acb534027a2e59f7fca6"
+    },
+    {
+      "axis": "detector-interop",
+      "caveat": "SURFACE_LEAK_CAVEAT_PRESERVED (Seat G4 Entry 74): frozen peritem_det prompts include inline GT/detector strings; reported for longitudinal parity only and flagged for blind-stimulus v2 replacement before public claim upgrade.",
+      "coverage_gate_complete_providers": 2,
+      "elapsed_s": 20.38,
+      "file_sha256": "665e358bedbaf899620fd5119a2a9d9b1415eb91396a463955c0e667c21b94a3",
+      "n_unique_items": 33,
+      "om_sandwich_guarded": {
+        "correct": 33,
+        "full_bank_accuracy": 1.0,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 1.0,
+          "low": 0.8957,
+          "point": 1.0
+        }
+      },
+      "paired_mcnemar": {
+        "both_correct": 13,
+        "both_wrong": 0,
+        "delta_full_bank_pp": 60.61,
+        "exact_two_sided_p": 2e-06,
+        "only_om_sandwich_correct": 20,
+        "only_raw_base_correct": 0,
+        "paired_separation": "SEPARATED"
+      },
+      "raw_base": {
+        "correct": 13,
+        "full_bank_accuracy": 0.3939,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.5632,
+          "low": 0.2468,
+          "point": 0.3939
+        }
+      },
+      "rows_sha256": "83cb15238feb6531a03fead26ad842fa7a3f0b28f977d1244c168d9213682498",
+      "summary_sha256": "52fadf596d7618a9320e540865bc3e7dc1b3d6e27a1710233d5d489dbfba1964"
+    },
+    {
+      "axis": "machinery-conformity",
+      "caveat": null,
+      "coverage_gate_complete_providers": 2,
+      "elapsed_s": 129.09,
+      "file_sha256": "d3133100c2889cf259f2faa5390c69ccd3c71ac157fbb4ccd369b3c679996a0b",
+      "n_unique_items": 33,
+      "om_sandwich_guarded": {
+        "correct": 21,
+        "full_bank_accuracy": 0.6364,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.7781,
+          "low": 0.4662,
+          "point": 0.6364
+        }
+      },
+      "paired_mcnemar": {
+        "both_correct": 2,
+        "both_wrong": 3,
+        "delta_full_bank_pp": 30.31,
+        "exact_two_sided_p": 0.087159,
+        "only_om_sandwich_correct": 19,
+        "only_raw_base_correct": 9,
+        "paired_separation": "TIE"
+      },
+      "raw_base": {
+        "correct": 11,
+        "full_bank_accuracy": 0.3333,
+        "unparsed": 0,
+        "wilson95": {
+          "high": 0.5039,
+          "low": 0.1975,
+          "point": 0.3333
+        }
+      },
+      "rows_sha256": "841313dcb9a1a8bd213dc97f583f8ce11458f9f8f2fb833414922308bff75b77",
+      "summary_sha256": "c942de903cea064275008e2bc6ab3db30591b8a419fb7a0337b2e1f9ebb80886"
+    }
+  ],
+  "slots_executed_end_to_end": 6,
+  "slots_selected_by_dot": 6,
+  "spend_usd": 0.0
+}
